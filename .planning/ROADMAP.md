@@ -19,14 +19,11 @@
 
 **Requirements:** DASH-03, CAL-02
 
-**Key Tasks:**
-- Initialize Next.js 15 project with TypeScript, Tailwind, shadcn/ui
-- Set up Prisma with PostgreSQL (Neon) and create initial schema
-- Implement Auth.js credentials provider for admin login
-- Create admin layout with sidebar navigation
-- Create client-facing layout shell
-- Deploy to Vercel with environment variables
-- Set up Prisma singleton pattern for dev/prod
+**Plans:** 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton: project scaffold, Prisma schema, Auth.js, login page, basic layouts
+- [ ] 01-02-PLAN.md — Admin sidebar navigation, client homepage hero, business hours config, test infrastructure
 
 ---
 

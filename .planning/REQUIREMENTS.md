@@ -164,18 +164,18 @@
 | SERV-01 | Phase 2 | Pending |
 | SERV-02 | Phase 2 | Pending |
 | SERV-03 | Phase 2 | Pending |
-| SERV-04 | Phase 3 | Pending |
+| SERV-04 | Phase 2 | Pending |
 | SPEC-01 | Phase 2 | Pending |
 | SPEC-02 | Phase 2 | Pending |
 | SPEC-03 | Phase 2 | Pending |
-| SPEC-04 | Phase 3 | Pending |
+| SPEC-04 | Phase 2 | Pending |
 | CLNT-01 | Phase 5 | Pending |
 | CLNT-02 | Phase 5 | Pending |
 | CLNT-03 | Phase 5 | Pending |
 | CLNT-04 | Phase 3 | Pending |
 | CAL-01 | Phase 4 | Pending |
-| CAL-02 | Phase 2 | Pending |
-| CAL-03 | Phase 3 | Pending |
+| CAL-02 | Phase 1 | Pending |
+| CAL-03 | Phase 4 | Pending |
 | CAL-04 | Phase 4 | Pending |
 | INV-01 | Phase 7 | Pending |
 | INV-02 | Phase 5 | Pending |
@@ -191,7 +191,7 @@
 | REV-03 | Phase 6 | Pending |
 | DASH-01 | Phase 4 | Pending |
 | DASH-02 | Phase 4 | Pending |
-| DASH-03 | Phase 4 | Pending |
+| DASH-03 | Phase 1 | Pending |
 
 **Coverage:**
 - v1 requirements: 33 total

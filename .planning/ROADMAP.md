@@ -1,0 +1,201 @@
+# Roadmap: snipNshine
+
+**Created:** 2026-05-27
+**Granularity:** Standard (5-8 phases)
+**Mode:** MVP — each phase delivers an end-to-end user capability
+**Total v1 Requirements:** 33
+
+## Phase 1: Foundation & Admin Auth
+
+**Goal:** Working project with database, admin authentication, and base layout — the foundation everything else builds on.
+**Mode:** mvp
+
+**Success Criteria:**
+1. Admin can log in and see the dashboard shell
+2. Database schema is set up with all core tables
+3. Admin authentication works (login, logout, session persistence)
+4. Base layout renders with sidebar navigation
+5. Project deploys to Vercel with Neon PostgreSQL connected
+
+**Requirements:** DASH-03, CAL-02
+
+**Key Tasks:**
+- Initialize Next.js 15 project with TypeScript, Tailwind, shadcn/ui
+- Set up Prisma with PostgreSQL (Neon) and create initial schema
+- Implement Auth.js credentials provider for admin login
+- Create admin layout with sidebar navigation
+- Create client-facing layout shell
+- Deploy to Vercel with environment variables
+- Set up Prisma singleton pattern for dev/prod
+
+---
+
+## Phase 2: Services & Specialists
+
+**Goal:** Admin can manage services and specialists; client can browse them on the public site — the catalog that bookings depend on.
+**Mode:** mvp
+
+**Success Criteria:**
+1. Admin can create, edit, and delete service categories
+2. Admin can create, edit, and delete services with name, description, duration, and price
+3. Admin can assign services to specialists
+4. Admin can create, edit, and deactivate specialist profiles with working hours
+5. Client can browse services organized by category on the public site
+6. Client can see specialist profiles and which services they offer
+
+**Requirements:** SERV-01, SERV-02, SERV-03, SERV-04, SPEC-01, SPEC-02, SPEC-03, SPEC-04
+
+**Key Tasks:**
+- Build service category CRUD (admin)
+- Build service CRUD with category assignment (admin)
+- Build specialist profile CRUD with photo upload (admin)
+- Build specialist working hours management (admin)
+- Build specialist-service assignment (admin)
+- Build public service catalog page (client)
+- Build public specialist profiles (client)
+- Seed database with sample services and specialists
+
+---
+
+## Phase 3: Online Booking
+
+**Goal:** Client can book appointments end-to-end — the core value proposition. Admin can see bookings in a basic list.
+**Mode:** mvp
+
+**Success Criteria:**
+1. Client can select a service, specialist, and date/time and book without creating an account
+2. Available time slots are calculated from specialist hours, service duration, and existing bookings
+3. Client receives email confirmation after booking
+4. Client can reschedule or cancel via confirmation link
+5. Booking status tracks through pending, confirmed, completed, cancelled, no-show
+6. Client profile is auto-created when a new client books
+7. Admin can see a list of all bookings
+
+**Requirements:** BOOK-01, BOOK-02, BOOK-04, BOOK-05, BOOK-06, CLNT-04
+
+**Key Tasks:**
+- Build booking flow UI (service → specialist → date/time → contact info → confirm)
+- Implement time slot availability algorithm (working hours + service duration - existing bookings)
+- Create booking confirmation email (Resend)
+- Build booking reschedule/cancel flow via email link
+- Implement booking status state machine
+- Auto-create client profile on first booking
+- Build basic admin booking list view
+- Handle edge cases (double booking, outside business hours, past dates)
+
+---
+
+## Phase 4: Admin Dashboard & Calendar
+
+**Goal:** Admin has a full dashboard with calendar, booking management, and quick actions — the command center for running the business.
+**Mode:** mvp
+
+**Success Criteria:**
+1. Admin dashboard shows today's bookings, total revenue, and client count
+2. Admin dashboard shows recent bookings with quick actions (confirm, cancel, view)
+3. Admin can view all appointments on a daily and weekly calendar
+4. Admin can confirm, cancel, and manage bookings from the dashboard
+5. Client receives email reminder before their appointment
+6. Admin can access all management sections from sidebar navigation
+
+**Requirements:** BOOK-03, BOOK-07, CAL-01, CAL-03, CAL-04, DASH-01, DASH-02, DASH-03
+
+**Key Tasks:**
+- Build admin dashboard overview with stats cards
+- Build recent bookings list with quick action buttons
+- Build daily and weekly calendar views
+- Implement booking management actions (confirm, cancel, reschedule)
+- Set up email reminder system (scheduled before appointment)
+- Wire up sidebar navigation to all sections
+- Add dashboard data aggregation queries
+
+---
+
+## Phase 5: Client Profiles & Payment Tracking
+
+**Goal:** Admin can manage client relationships and track payments — turning bookings into lasting client relationships.
+**Mode:** mvp
+
+**Success Criteria:**
+1. Admin can view and edit client profiles with name, email, phone, and notes
+2. Admin can view a client's complete visit history
+3. Admin can track payment status per booking (unpaid, paid, partial, refunded)
+4. Admin can mark bookings as paid and record payment amount and method
+
+**Requirements:** CLNT-01, CLNT-02, CLNT-03, INV-02
+
+**Key Tasks:**
+- Build client profile list and detail views (admin)
+- Build client visit history view (admin)
+- Implement payment status tracking on bookings
+- Build payment recording UI (mark as paid, amount, method)
+- Add client search and filter
+- Link bookings to client profiles in dashboard
+
+---
+
+## Phase 6: Gallery & Reviews
+
+**Goal:** Before/after gallery showcases salon work; clients can leave reviews — the growth engine for attracting new clients.
+**Mode:** mvp
+
+**Success Criteria:**
+1. Admin can upload before/after photos organized by service category
+2. Client can browse a carousel-style gallery on the public site
+3. Admin can publish, unpublish, reorder, and delete gallery items
+4. Client can submit a star rating and text review after a completed appointment
+5. Reviews are displayed on public service and specialist pages
+6. Admin can moderate reviews (approve, hide, respond)
+
+**Requirements:** GAL-01, GAL-02, GAL-03, REV-01, REV-02, REV-03
+
+**Key Tasks:**
+- Build gallery upload with image optimization (admin)
+- Build public gallery carousel with category filtering
+- Build gallery management (publish, reorder, delete)
+- Build review submission flow (post-appointment)
+- Build public review display on service/specialist pages
+- Build review moderation interface (admin)
+- Set up Vercel Blob for image storage
+
+---
+
+## Phase 7: Invoices & Inventory
+
+**Goal:** Admin can generate invoices and manage product inventory — completing the business operations toolkit.
+**Mode:** mvp
+
+**Success Criteria:**
+1. Admin can generate an invoice/receipt for a completed booking
+2. Invoice includes booking details, services rendered, and total amount
+3. Admin can add, edit, and deactivate products with stock levels
+4. Admin receives low stock alerts when product quantity falls below threshold
+
+**Requirements:** INV-01, INV-03, PROD-01, PROD-02, PROD-03
+
+**Key Tasks:**
+- Build invoice generation from booking data
+- Build invoice PDF/download or printable view
+- Build product CRUD with categories (admin)
+- Build stock level management with low stock alerts
+- Add inventory section to admin sidebar
+- Create invoice template with salon branding
+
+---
+
+## Phase Summary
+
+| # | Phase | Goal | Requirements | Success Criteria |
+|---|-------|------|--------------|------------------|
+| 1 | Foundation & Admin Auth | Working project with DB, auth, and layout | DASH-03, CAL-02 | 5 |
+| 2 | Services & Specialists | Manage and browse services/specialists | SERV-01–04, SPEC-01–04 | 6 |
+| 3 | Online Booking | Client can book appointments end-to-end | BOOK-01,02,04–06, CLNT-04 | 7 |
+| 4 | Admin Dashboard & Calendar | Command center for running the business | BOOK-03,07, CAL-01,03,04, DASH-01–03 | 6 |
+| 5 | Client Profiles & Payment | Manage client relationships and payments | CLNT-01–03, INV-02 | 4 |
+| 6 | Gallery & Reviews | Showcase work and collect feedback | GAL-01–03, REV-01–03 | 6 |
+| 7 | Invoices & Inventory | Complete business operations | INV-01,03, PROD-01–03 | 4 |
+
+**Total: 7 phases | 33 requirements mapped | All v1 requirements covered ✓**
+
+---
+*Roadmap created: 2026-05-27*

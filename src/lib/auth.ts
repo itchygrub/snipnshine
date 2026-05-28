@@ -6,6 +6,11 @@ import { prisma } from "@/lib/prisma"
 import { authConfig } from "./auth.config"
 import { signInSchema } from "./validations"
 
+export async function requireAuth() {
+  const session = await auth()
+  if (!session?.user) throw new Error("Unauthorized")
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   adapter: PrismaAdapter(prisma),

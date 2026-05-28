@@ -73,6 +73,15 @@ export default function HomePage() {
               </Card>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Button
+              render={<Link href="/services" />}
+              variant="outline"
+              className="border-violet-600 text-violet-600 hover:bg-violet-50"
+            >
+              View All Services
+            </Button>
+          </div>
         </div>
       </section>
 

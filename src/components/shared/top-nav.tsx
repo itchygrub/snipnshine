@@ -16,7 +16,7 @@ export function TopNav() {
             Home
           </Link>
           <Link
-            href="/#services"
+            href="/services"
             className="text-sm font-medium text-slate-700 hover:text-violet-600"
           >
             Services

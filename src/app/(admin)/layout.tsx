@@ -1,5 +1,7 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
+import { Sidebar } from "@/components/shared/sidebar"
+import { MobileSidebar } from "@/components/shared/mobile-sidebar"
 
 // Force dynamic rendering — admin pages require auth (database access)
 // Cannot be statically generated at build time
@@ -15,7 +17,9 @@ export default async function AdminLayout({
 
   return (
     <div className="flex h-screen">
-      <main className="flex-1 overflow-y-auto bg-white p-6">
+      <Sidebar />
+      <MobileSidebar />
+      <main className="flex-1 overflow-y-auto bg-white p-6 md:ml-64">
         {children}
       </main>
     </div>

@@ -34,7 +34,7 @@ export async function createCategory(formData: FormData) {
 
   try {
     await prisma.serviceCategory.create({ data })
-    revalidatePath("/services")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to create category. Please try again." }
@@ -54,7 +54,7 @@ export async function updateCategory(id: string, formData: FormData) {
 
   try {
     await prisma.serviceCategory.update({ where: { id }, data })
-    revalidatePath("/services")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to update category. Please try again." }
@@ -72,7 +72,7 @@ export async function deleteCategory(id: string) {
 
   try {
     await prisma.serviceCategory.delete({ where: { id } })
-    revalidatePath("/services")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to delete category. Please try again." }
@@ -117,7 +117,7 @@ export async function createService(formData: FormData) {
         isActive: data.isActive,
       },
     })
-    revalidatePath("/services")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to create service. Please try again." }
@@ -150,7 +150,7 @@ export async function updateService(id: string, formData: FormData) {
         isActive: data.isActive,
       },
     })
-    revalidatePath("/services")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to update service. Please try again." }
@@ -166,7 +166,7 @@ export async function deleteService(id: string) {
       where: { id },
       data: { isActive: false },
     })
-    revalidatePath("/services")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to deactivate service. Please try again." }

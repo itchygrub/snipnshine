@@ -22,5 +22,5 @@ export async function updateBusinessHours(formData: FormData): Promise<void> {
     })
   }
 
-  revalidatePath("/settings")
+  revalidatePath("/admin/settings")
 }

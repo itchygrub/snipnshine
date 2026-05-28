@@ -22,16 +22,16 @@ import { Button } from "@/components/ui/button"
 import { logoutAction } from "@/actions/auth"
 
 const navItems = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Bookings", href: "/bookings", icon: CalendarCheck },
-  { label: "Calendar", href: "/calendar", icon: Calendar },
-  { label: "Clients", href: "/clients", icon: Users },
-  { label: "Services", href: "/services", icon: Scissors },
-  { label: "Specialists", href: "/specialists", icon: UserCircle },
-  { label: "Gallery", href: "/gallery", icon: Image },
-  { label: "Reviews", href: "/reviews", icon: Star },
-  { label: "Inventory", href: "/inventory", icon: Package },
-  { label: "Promotions", href: "/promotions", icon: Tag },
+  { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { label: "Bookings", href: "/admin/bookings", icon: CalendarCheck },
+  { label: "Calendar", href: "/admin/calendar", icon: Calendar },
+  { label: "Clients", href: "/admin/clients", icon: Users },
+  { label: "Services", href: "/admin/services", icon: Scissors },
+  { label: "Specialists", href: "/admin/specialists", icon: UserCircle },
+  { label: "Gallery", href: "/admin/gallery", icon: Image },
+  { label: "Reviews", href: "/admin/reviews", icon: Star },
+  { label: "Inventory", href: "/admin/inventory", icon: Package },
+  { label: "Promotions", href: "/admin/promotions", icon: Tag },
 ]
 
 export function SidebarNav() {
@@ -63,10 +63,10 @@ export function SidebarNav() {
       <Separator />
       <div className="px-2 py-2 space-y-1">
         <Link
-          href="/settings"
+          href="/admin/settings"
           className={cn(
             "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium",
-            pathname === "/settings"
+            pathname === "/admin/settings"
               ? "bg-violet-50 text-violet-600"
               : "text-slate-700 hover:bg-slate-50"
           )}

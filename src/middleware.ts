@@ -10,18 +10,7 @@ export default auth((req) => {
 
 export const config = {
   matcher: [
-    // Match admin URL paths — route groups use parentheses in filesystem
-    // but NOT in the URL, so we match the actual URL paths
-    "/dashboard/:path*",
-    "/settings/:path*",
-    "/bookings/:path*",
-    "/calendar/:path*",
-    "/clients/:path*",
-    "/services/:path*",
-    "/specialists/:path*",
-    "/gallery/:path*",
-    "/reviews/:path*",
-    "/inventory/:path*",
-    "/promotions/:path*",
+    // Match admin URL paths — all admin pages are under /admin/ prefix
+    "/admin/:path*",
   ],
 }

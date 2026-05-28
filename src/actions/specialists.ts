@@ -50,8 +50,8 @@ export async function createSpecialist(formData: FormData) {
       })
     })
 
-    revalidatePath("/specialists")
-    revalidatePath("/services")
+    revalidatePath("/admin/specialists")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to create specialist. Please try again." }
@@ -99,8 +99,8 @@ export async function updateSpecialist(id: string, formData: FormData) {
       }
     })
 
-    revalidatePath("/specialists")
-    revalidatePath("/services")
+    revalidatePath("/admin/specialists")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to update specialist. Please try again." }
@@ -127,8 +127,8 @@ export async function deactivateSpecialist(id: string) {
       await prisma.specialist.delete({ where: { id } })
     }
 
-    revalidatePath("/specialists")
-    revalidatePath("/services")
+    revalidatePath("/admin/specialists")
+    revalidatePath("/admin/services")
     return { success: true }
   } catch (error) {
     return { error: "Failed to deactivate specialist. Please try again." }

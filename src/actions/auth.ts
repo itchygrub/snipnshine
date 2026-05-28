@@ -24,7 +24,7 @@ export async function loginAction(prevState: LoginState, formData: FormData) {
     }
     throw error
   }
-  redirect("/dashboard") // D-04: redirect to dashboard after login
+  redirect("/admin/dashboard") // D-04: redirect to dashboard after login
 }
 
 export async function logoutAction() {

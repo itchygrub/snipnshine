@@ -42,12 +42,12 @@ Plans:
 
 **Requirements:** SERV-01, SERV-02, SERV-03, SERV-04, SPEC-01, SPEC-02, SPEC-03, SPEC-04
 
-**Plans:** 3 plans
+**Plans:** 3/3 plans complete
 
 Plans:
-- [ ] 02-01-PLAN.md — Admin service & category CRUD: DataTable + Sheet pattern, Zod schemas, server actions, category/service management
-- [ ] 02-02-PLAN.md — Admin specialist management: working hours grid, service checkboxes, junction table sync, soft deactivation
-- [ ] 02-03-PLAN.md — Public service catalog: category tabs, service cards, specialist profiles, client navigation
+- [x] 02-01-PLAN.md — Admin service & category CRUD: DataTable + Sheet pattern, Zod schemas, server actions, category/service management
+- [x] 02-02-PLAN.md — Admin specialist management: working hours grid, service checkboxes, junction table sync, soft deactivation
+- [x] 02-03-PLAN.md — Public service catalog: category tabs, service cards, specialist profiles, client navigation
 
 ---
 

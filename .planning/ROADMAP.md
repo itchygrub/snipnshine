@@ -19,11 +19,11 @@
 
 **Requirements:** DASH-03, CAL-02
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 01-01-PLAN.md — Walking Skeleton: project scaffold, Prisma schema, Auth.js, login page, basic layouts
-- [ ] 01-02-PLAN.md — Admin sidebar navigation, client homepage hero, business hours config, test infrastructure
+- [x] 01-01-PLAN.md — Walking Skeleton: project scaffold, Prisma schema, Auth.js, login page, basic layouts
+- [x] 01-02-PLAN.md — Admin sidebar navigation, client homepage hero, business hours config, test infrastructure
 
 ---
 
@@ -181,7 +181,7 @@ Plans:
 
 | # | Phase | Goal | Requirements | Success Criteria |
 |---|-------|------|--------------|------------------|
-| 1 | Foundation & Admin Auth | Working project with DB, auth, and layout | DASH-03, CAL-02 | 5 |
+| 1 | Foundation & Admin Auth | 2/2 | Complete   | 2026-05-28 |
 | 2 | Services & Specialists | Manage and browse services/specialists | SERV-01–04, SPEC-01–04 | 6 |
 | 3 | Online Booking | Client can book appointments end-to-end | BOOK-01,02,04–06, CLNT-04 | 7 |
 | 4 | Admin Dashboard & Calendar | Command center for running the business | BOOK-03,07, CAL-01,03,04, DASH-01–03 | 6 |

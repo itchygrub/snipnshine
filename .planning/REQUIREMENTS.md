@@ -39,7 +39,7 @@
 ### Calendar & Reminders
 
 - [ ] **CAL-01**: Admin can view all appointments on a daily and weekly calendar
-- [ ] **CAL-02**: Admin can configure business hours (opening/closing times, days open)
+- [x] **CAL-02**: Admin can configure business hours (opening/closing times, days open)
 - [ ] **CAL-03**: Client receives email confirmation immediately after booking
 - [ ] **CAL-04**: Client receives email reminder before their appointment
 
@@ -71,7 +71,7 @@
 
 - [ ] **DASH-01**: Admin dashboard shows today's bookings, total revenue, and client count at a glance
 - [ ] **DASH-02**: Admin dashboard shows recent bookings with quick actions (confirm, cancel, view)
-- [ ] **DASH-03**: Admin can access all management sections from a sidebar navigation
+- [x] **DASH-03**: Admin can access all management sections from a sidebar navigation
 
 ## v2 Requirements
 
@@ -174,7 +174,7 @@
 | CLNT-03 | Phase 5 | Pending |
 | CLNT-04 | Phase 3 | Pending |
 | CAL-01 | Phase 4 | Pending |
-| CAL-02 | Phase 1 | Pending |
+| CAL-02 | Phase 1 | Complete |
 | CAL-03 | Phase 4 | Pending |
 | CAL-04 | Phase 4 | Pending |
 | INV-01 | Phase 7 | Pending |
@@ -191,7 +191,7 @@
 | REV-03 | Phase 6 | Pending |
 | DASH-01 | Phase 4 | Pending |
 | DASH-02 | Phase 4 | Pending |
-| DASH-03 | Phase 1 | Pending |
+| DASH-03 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 33 total

@@ -1,8 +1,10 @@
-export default function ClientsPage() {
-  return (
-    <div>
-      <h1 className="text-2xl font-semibold">Clients</h1>
-      <p className="mt-2 text-slate-500">Coming soon</p>
-    </div>
-  )
+import { requireAuth } from "@/lib/auth"
+import { getClients } from "@/actions/clients"
+import { ClientsPageClient } from "./clients-page-client"
+
+export default async function ClientsPage() {
+  await requireAuth()
+  const clients = await getClients()
+
+  return <ClientsPageClient clients={clients} />
 }

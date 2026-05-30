@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react"
 import { getBookingById } from "@/actions/bookings"
+import { getPaymentHistory } from "@/actions/payments"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { format } from "date-fns"
 import { BookingStatusActions } from "./booking-status-actions"
+import { PaymentForm } from "@/components/admin/payments/payment-form"
 import type { BookingWithRelations } from "./booking-columns"
 import type { BookingStatus } from "@prisma/client"
 
@@ -42,6 +45,8 @@ export function BookingDetail({ bookingId, onStatusChange }: BookingDetailProps)
   const [booking, setBooking] = useState<BookingWithRelations | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [showPaymentForm, setShowPaymentForm] = useState(false)
+  const [invoice, setInvoice] = useState<{ paymentMethod: string; paidDate: Date } | null>(null)
 
   useEffect(() => {
     async function fetchBooking() {
@@ -64,6 +69,25 @@ export function BookingDetail({ bookingId, onStatusChange }: BookingDetailProps)
 
     fetchBooking()
   }, [bookingId])
+
+  // Fetch invoice info when booking is loaded and paymentStatus is PAID
+  useEffect(() => {
+    async function fetchInvoice() {
+      if (booking?.paymentStatus === "PAID") {
+        const invoices = await getPaymentHistory(bookingId)
+        if (invoices.length > 0) {
+          setInvoice({
+            paymentMethod: invoices[0].paymentMethod,
+            paidDate: invoices[0].paidDate,
+          })
+        }
+      }
+    }
+
+    if (booking) {
+      fetchInvoice()
+    }
+  }, [booking, bookingId])
 
   if (isLoading) {
     return (
@@ -157,6 +181,34 @@ export function BookingDetail({ bookingId, onStatusChange }: BookingDetailProps)
             {booking.paymentStatus.charAt(0) + booking.paymentStatus.slice(1).toLowerCase()}
           </Badge>
         </div>
+
+        {/* Payment Recording */}
+        {booking.paymentStatus === "PAID" && invoice ? (
+          <p className="text-sm text-green-600 mt-2">
+            Paid on {format(new Date(invoice.paidDate), "MMM d, yyyy")} via {invoice.paymentMethod}
+          </p>
+        ) : booking.paymentStatus !== "PAID" ? (
+          <div className="mt-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowPaymentForm(true)}
+            >
+              Record Payment
+            </Button>
+            {showPaymentForm && (
+              <PaymentForm
+                bookingId={booking.id}
+                currentAmount={Number(booking.totalPrice)}
+                onSuccess={() => {
+                  setShowPaymentForm(false)
+                  onStatusChange()
+                }}
+                onCancel={() => setShowPaymentForm(false)}
+              />
+            )}
+          </div>
+        ) : null}
       </div>
 
       {/* Notes */}

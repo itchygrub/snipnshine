@@ -33,6 +33,7 @@ export type BookingWithDetails = {
     firstName: string
     lastName: string
     email: string
+    phone?: string | null
   }
 }
 
@@ -181,6 +182,85 @@ export async function sendBookingCancellation(booking: BookingWithDetails): Prom
 /**
  * Send booking rescheduled email with updated details
  */
+/**
+ * Send admin notification email when a new booking is created (BOOK-03)
+ * Fire-and-forget: errors are logged but don't block booking creation
+ */
+export async function sendBookingNotificationToAdmin(booking: BookingWithDetails): Promise<void> {
+  // Get admin email from env or find first User
+  const adminEmail = process.env.ADMIN_EMAIL
+
+  if (!adminEmail) {
+    console.warn("ADMIN_EMAIL not set — skipping admin booking notification")
+    return
+  }
+
+  await getResendClient().emails.send({
+    from: process.env.EMAIL_FROM || "SnipNshine <noreply@snipnshine.hair>",
+    to: [adminEmail],
+    subject: `New Booking: ${booking.client.firstName} ${booking.client.lastName} - ${booking.service.name} on ${formatDate(booking.date)}`,
+    html: `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        </head>
+        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <div style="background-color: #f9fafb; padding: 30px; border-radius: 8px;">
+            <h1 style="color: #7c3aed; margin-bottom: 20px;">New Booking Received</h1>
+            <p>A new appointment has been booked at SnipNshine.</p>
+
+            <div style="background-color: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #7c3aed;">
+              <h2 style="margin-top: 0; color: #7c3aed;">Booking Details</h2>
+              <table style="width: 100%;">
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Client:</strong></td>
+                  <td>${booking.client.firstName} ${booking.client.lastName}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Email:</strong></td>
+                  <td>${booking.client.email}</td>
+                </tr>
+                ${booking.client.phone ? `
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Phone:</strong></td>
+                  <td>${booking.client.phone}</td>
+                </tr>
+                ` : ""}
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Service:</strong></td>
+                  <td>${booking.service.name}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Specialist:</strong></td>
+                  <td>${booking.specialist.name}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Date:</strong></td>
+                  <td>${formatDate(booking.date)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Time:</strong></td>
+                  <td>${booking.startTime} - ${booking.endTime}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Price:</strong></td>
+                  <td>${formatPrice(Number(booking.service.price))}</td>
+                </tr>
+              </table>
+            </div>
+
+            <p style="color: #666; font-size: 14px; margin-top: 30px;">
+              Log in to your admin dashboard to confirm or manage this booking.
+            </p>
+          </div>
+        </body>
+      </html>
+    `,
+  })
+}
+
 export async function sendBookingRescheduled(booking: BookingWithDetails): Promise<void> {
   const baseUrl = getBaseUrl()
   const cancelUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=cancel`

@@ -10,10 +10,11 @@ import {
   isValidStatusTransition,
 } from "@/lib/validations/bookings"
 import { getAvailableSlots, calculateEndTime } from "@/lib/availability"
-import { sendBookingConfirmation, sendBookingCancellation, sendBookingRescheduled } from "@/lib/email"
+import { sendBookingConfirmation, sendBookingCancellation, sendBookingRescheduled, sendBookingNotificationToAdmin } from "@/lib/email"
 import { requireAuth } from "@/lib/auth"
 import crypto from "crypto"
 import type { WorkingHours } from "@/lib/availability"
+import { startOfDay, endOfDay } from "date-fns"
 
 // =============================================================================
 // PUBLIC ACTIONS (No auth required)
@@ -234,7 +235,32 @@ export async function createBooking(formData: FormData) {
       console.error("Failed to send booking confirmation email:", err)
     })
 
-    // 7. Revalidate admin bookings page
+    // 7. Send admin notification email fire-and-forget (BOOK-03)
+    sendBookingNotificationToAdmin({
+      id: result.id,
+      confirmationToken: result.confirmationToken!,
+      date: result.date,
+      startTime: result.startTime,
+      endTime: result.endTime,
+      service: {
+        name: result.service.name,
+        price: Number(result.service.price),
+        durationMinutes: result.service.durationMinutes,
+      },
+      specialist: {
+        name: result.specialist.name,
+      },
+      client: {
+        firstName: result.client.firstName,
+        lastName: result.client.lastName,
+        email: result.client.email,
+        phone: result.client.phone,
+      },
+    }).catch((err) => {
+      console.error("Failed to send admin booking notification email:", err)
+    })
+
+    // 8. Revalidate admin bookings page
     revalidatePath("/admin/bookings")
 
     return {
@@ -521,4 +547,101 @@ export async function updateBookingStatus(formData: FormData) {
 
   revalidatePath("/admin/bookings")
   return { success: true }
+}
+
+/**
+ * Get dashboard stats (admin only)
+ * Returns today's bookings count, confirmed revenue, and total clients
+ */
+export async function getDashboardStats() {
+  await requireAuth()
+
+  const today = new Date()
+  const todayStart = startOfDay(today)
+  const todayEnd = endOfDay(today)
+
+  // Query 1: Today's bookings count
+  const todayBookingsCount = await prisma.booking.count({
+    where: {
+      date: {
+        gte: todayStart,
+        lte: todayEnd,
+      },
+    },
+  })
+
+  // Query 2: Today's confirmed bookings revenue
+  const todayRevenueResult = await prisma.booking.aggregate({
+    _sum: {
+      totalPrice: true,
+    },
+    where: {
+      date: {
+        gte: todayStart,
+        lte: todayEnd,
+      },
+      status: "CONFIRMED",
+    },
+  })
+
+  // Query 3: Total clients count
+  const totalClients = await prisma.client.count()
+
+  return {
+    todayBookingsCount,
+    todayRevenue: Number(todayRevenueResult._sum.totalPrice ?? 0),
+    totalClients,
+  }
+}
+
+/**
+ * Get recent bookings (admin only)
+ * Returns last N bookings with client, service, specialist relations
+ */
+export async function getRecentBookings(limit = 10) {
+  await requireAuth()
+
+  const bookings = await prisma.booking.findMany({
+    take: limit,
+    include: {
+      client: {
+        select: {
+          firstName: true,
+          lastName: true,
+          email: true,
+        },
+      },
+      service: {
+        select: {
+          name: true,
+        },
+      },
+      specialist: {
+        select: {
+          name: true,
+        },
+      },
+    },
+    orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+  })
+
+  return bookings.map((b) => ({
+    id: b.id,
+    date: b.date,
+    startTime: b.startTime,
+    endTime: b.endTime,
+    status: b.status,
+    totalPrice: Number(b.totalPrice),
+    client: {
+      firstName: b.client.firstName,
+      lastName: b.client.lastName,
+      email: b.client.email,
+    },
+    service: {
+      name: b.service.name,
+    },
+    specialist: {
+      name: b.specialist.name,
+    },
+  }))
 }

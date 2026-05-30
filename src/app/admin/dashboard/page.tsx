@@ -1,12 +1,23 @@
-export default function DashboardPage() {
+import { redirect } from "next/navigation"
+import { auth } from "@/lib/auth"
+import { getDashboardStats, getRecentBookings } from "@/actions/bookings"
+import { DashboardPageClient } from "./dashboard-page-client"
+
+export default async function DashboardPage() {
+  const session = await auth()
+  if (!session?.user) {
+    redirect("/login")
+  }
+
+  const stats = await getDashboardStats()
+  const recentBookings = await getRecentBookings(10)
+
   return (
-    <div>
-      <h1 className="text-2xl font-semibold text-slate-900">
-        Welcome to snipNshine
-      </h1>
-      <p className="mt-2 text-slate-500">
-        Your salon management dashboard
-      </p>
-    </div>
+    <DashboardPageClient
+      todayBookingsCount={stats.todayBookingsCount}
+      todayRevenue={stats.todayRevenue}
+      totalClients={stats.totalClients}
+      recentBookings={recentBookings}
+    />
   )
 }

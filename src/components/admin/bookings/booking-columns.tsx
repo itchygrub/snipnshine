@@ -41,7 +41,7 @@ export type BookingWithRelations = {
 }
 
 // UI-SPEC Status Badge Colors per 01-UI-SPEC.md
-const statusStyles: Record<BookingStatus, { bg: string; text: string; border: string }> = {
+export const statusStyles: Record<BookingStatus, { bg: string; text: string; border: string }> = {
   PENDING: { bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-200" },
   CONFIRMED: { bg: "bg-green-50", text: "text-green-700", border: "border-green-200" },
   COMPLETED: { bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-200" },

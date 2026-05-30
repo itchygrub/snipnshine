@@ -103,6 +103,13 @@ Plans:
 - Wire up sidebar navigation to all sections
 - Add dashboard data aggregation queries
 
+**Plans:** 3/3 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — Dashboard stats + recent bookings list + admin email notifications
+- [ ] 04-02-PLAN.md — Daily and weekly calendar views with booking details popover
+- [ ] 04-03-PLAN.md — Email reminder scheduling system with cron job
+
 ---
 
 ## Phase 5: Client Profiles & Payment Tracking

@@ -33,7 +33,7 @@ See: .planning/PROJECT.md (updated 2026-05-27)
 | 1 | Foundation & Admin Auth | ✔ Complete | 2/2 | 100% |
 | 2 | Services & Specialists | ✔ Complete | 3/3 | 100% |
 | 3 | Online Booking | ◆ Planned | 0/3 | 0% |
-| 4 | Admin Dashboard & Calendar | ○ Not started | 0/0 | 0% |
+| 4 | Admin Dashboard & Calendar | ◆ Planned | 0/3 | 0% |
 | 5 | Client Profiles & Payment | ○ Not started | 0/0 | 0% |
 | 6 | Gallery & Reviews | ○ Not started | 0/0 | 0% |
 | 7 | Invoices & Inventory | ○ Not started | 0/0 | 0% |

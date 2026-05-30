@@ -67,15 +67,13 @@ Plans:
 
 **Requirements:** BOOK-01, BOOK-02, BOOK-04, BOOK-05, BOOK-06, CLNT-04
 
-**Key Tasks:**
-- Build booking flow UI (service → specialist → date/time → contact info → confirm)
-- Implement time slot availability algorithm (working hours + service duration - existing bookings)
-- Create booking confirmation email (Resend)
-- Build booking reschedule/cancel flow via email link
-- Implement booking status state machine
-- Auto-create client profile on first booking
-- Build basic admin booking list view
-- Handle edge cases (double booking, outside business hours, past dates)
+**Plans:** 4/4 plans complete
+
+Plans:
+- [x] 03-01-PLAN.md — Booking data layer: Prisma schema, availability algorithm, email utility, Zustand store, server actions
+- [x] 03-02-PLAN.md — Client booking wizard: multi-step flow, time slot selection, contact form, confirmation page, reschedule/cancel via token
+- [x] 03-03-PLAN.md — Admin booking list: DataTable with status badges, status change actions, booking detail Sheet
+- [x] 03-04-PLAN.md — Booking system tests: availability algorithm unit tests, status transition tests, end-to-end wizard tests
 
 ---
 

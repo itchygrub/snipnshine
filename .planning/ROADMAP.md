@@ -103,12 +103,12 @@ Plans:
 - Wire up sidebar navigation to all sections
 - Add dashboard data aggregation queries
 
-**Plans:** 3/3 plans
+**Plans:** 3/3 plans complete
 
 Plans:
-- [ ] 04-01-PLAN.md — Dashboard stats + recent bookings list + admin email notifications
-- [ ] 04-02-PLAN.md — Daily and weekly calendar views with booking details popover
-- [ ] 04-03-PLAN.md — Email reminder scheduling system with cron job
+- [x] 04-01-PLAN.md — Dashboard stats + recent bookings list + admin email notifications
+- [x] 04-02-PLAN.md — Daily and weekly calendar views with booking details popover
+- [x] 04-03-PLAN.md — Email reminder scheduling system with cron job
 
 ---
 
@@ -191,7 +191,7 @@ Plans:
 | 1 | Foundation & Admin Auth | 2/2 | Complete   | 2026-05-28 |
 | 2 | Services & Specialists | Manage and browse services/specialists | SERV-01–04, SPEC-01–04 | 6 |
 | 3 | Online Booking | 3/3 | Complete   | 2026-05-30 |
-| 4 | Admin Dashboard & Calendar | Command center for running the business | BOOK-03,07, CAL-01,03,04, DASH-01–03 | 6 |
+| 4 | Admin Dashboard & Calendar | 3/3 | Complete   | 2026-05-30 |
 | 5 | Client Profiles & Payment | Manage client relationships and payments | CLNT-01–03, INV-02 | 4 |
 | 6 | Gallery & Reviews | Showcase work and collect feedback | GAL-01–03, REV-01–03 | 6 |
 | 7 | Invoices & Inventory | Complete business operations | INV-01,03, PROD-01–03 | 4 |

@@ -1153,24 +1153,27 @@ Source: UI-SPEC.md sidebar layout specification
 
 **If this table is empty:** All claims in this research were verified or cited — no user confirmation needed.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Prisma version: v6 or v7?**
+1. **Prisma version: v6 or v7?** (RESOLVED — Use Prisma 6)
    - What we know: Project spec says "Prisma 6.x"; v7 (7.8.0) is current stable with breaking changes; v6.19.3 is latest v6
    - What's unclear: Whether the user wants to learn the latest (v7) or keep it simple (v6)
    - Recommendation: Use Prisma 6 for Phase 1 — matches D-13 locked decision, simpler `schema.prisma` with `url` and `directUrl`, no `prisma.config.ts` needed, `new PrismaClient()` works without adapter. Migrate to v7 in a later phase when patterns are established.
 
-2. **Auth.js v5 beta stability**
+2. **Auth.js v5 beta stability** (RESOLVED — Use v5 beta)
    - What we know: v5 is at beta.31; it's the de facto standard for App Router; v4 doesn't integrate well with App Router
    - What's unclear: When v5 will reach stable release
    - Recommendation: Use v5 beta — it's what the entire Next.js community uses for App Router. The beta tag is misleading; it's production-ready for simple use cases.
 
-3. **Neon adapter vs standard Prisma connection**
+3. **Neon adapter vs standard Prisma connection** (RESOLVED — Start without adapter)
    - What we know: Prisma 6 supports `url`/`directUrl` in schema.prisma for Neon connection pooling; `@prisma/adapter-neon` is available for edge runtime
    - What's unclear: Whether we need the Neon adapter in Phase 1 (no edge runtime requirements yet)
    - Recommendation: Start without the adapter in Phase 1 — use standard Prisma with `url` (pooled) and `directUrl` (direct). Add adapter if/when edge runtime is needed.
 
-4. **Sidebar navigation URL structure**
+4. **Sidebar navigation URL structure** (RESOLVED — Route groups, no URL prefix)
+   - What we know: Route groups `(admin)/` don't add URL prefixes; admin pages at `/dashboard`, `/bookings`, etc.
+   - What's unclear: Whether admin routes should be under `/admin/dashboard`, `/admin/bookings` etc. instead
+   - Recommendation: Use the URL structure from D-11 — route groups `(admin)/` for layout only, no URL prefix. Client pages are at `/` (home), `/book`, `/services`, etc. Admin pages are at `/dashboard`, `/bookings`, `/calendar`, etc.
    - What we know: Route groups `(admin)/` don't add URL prefixes; admin pages at `/dashboard`, `/bookings`, etc.
    - What's unclear: Whether admin routes should be under `/admin/dashboard`, `/admin/bookings` etc. instead
    - Recommendation: Use the URL structure from D-11 — route groups `(admin)/` for layout only, no URL prefix. Client pages are at `/` (home), `/book`, `/services`, etc. Admin pages are at `/dashboard`, `/bookings`, `/calendar`, etc.

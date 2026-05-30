@@ -1129,7 +1129,7 @@ Source: [CITED: shadcn/ui DataTable docs — column definitions] + TanStack Tabl
 | A4 | shadcn/ui base-nova Table, Tabs, Select, Checkbox, Switch, Form, Textarea components exist and work like their Radix-based predecessors | Standard Stack | Low — shadcn/ui v4 has all these components in base-nova style; verified Sheet exists with @base-ui/react |
 | A5 | Category sort order with up/down buttons is sufficient for v1 (no drag-and-drop needed) | User Constraints | Low — D-01 confirms simple approach; can add drag-and-drop later with dnd-kit if needed |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Sheet width for specialist form**
    - What we know: Sheet defaults to `sm:max-w-sm` (384px) for right-side panels. The specialist form has many fields (name, bio, photoUrl, working hours grid, service checkboxes).

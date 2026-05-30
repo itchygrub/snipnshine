@@ -261,6 +261,74 @@ export async function sendBookingNotificationToAdmin(booking: BookingWithDetails
   })
 }
 
+/**
+ * Send appointment reminder email
+ * 24 hours before the appointment, clients receive a reminder
+ */
+export async function sendAppointmentReminder(booking: BookingWithDetails): Promise<void> {
+  const baseUrl = getBaseUrl()
+  const rescheduleUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=reschedule`
+  const cancelUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=cancel`
+
+  await getResendClient().emails.send({
+    from: process.env.EMAIL_FROM || "SnipNshine <noreply@snipnshine.hair>",
+    to: [booking.client.email],
+    subject: "Reminder: Your appointment at SnipNshine is tomorrow",
+    html: `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        </head>
+        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <div style="background-color: #faf5ff; padding: 30px; border-radius: 8px;">
+            <h1 style="color: #7c3aed; margin-bottom: 20px;">Appointment Reminder ⏰</h1>
+            <p>Hi ${booking.client.firstName},</p>
+            <p>This is a friendly reminder that you have an appointment scheduled at SnipNshine <strong>tomorrow</strong>.</p>
+
+            <div style="background-color: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #7c3aed;">
+              <h2 style="margin-top: 0; color: #7c3aed;">Your Appointment</h2>
+              <table style="width: 100%;">
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Service:</strong></td>
+                  <td>${booking.service.name}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Specialist:</strong></td>
+                  <td>${booking.specialist.name}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Date:</strong></td>
+                  <td>${formatDate(booking.date)}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Time:</strong></td>
+                  <td>${booking.startTime} - ${booking.endTime}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0;"><strong>Price:</strong></td>
+                  <td>${formatPrice(Number(booking.service.price))}</td>
+                </tr>
+              </table>
+            </div>
+
+            <p style="margin-top: 20px;">Need to reschedule or cancel? No problem!</p>
+            <div style="margin: 20px 0;">
+              <a href="${rescheduleUrl}" style="display: inline-block; background-color: #7c3aed; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; margin-right: 10px;">Reschedule</a>
+              <a href="${cancelUrl}" style="display: inline-block; background-color: #ef4444; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Cancel</a>
+            </div>
+
+            <p style="color: #666; font-size: 14px; margin-top: 30px;">
+              We look forward to seeing you! If you have any questions, please reply to this email.
+            </p>
+          </div>
+        </body>
+      </html>
+    `,
+  })
+}
+
 export async function sendBookingRescheduled(booking: BookingWithDetails): Promise<void> {
   const baseUrl = getBaseUrl()
   const cancelUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=cancel`

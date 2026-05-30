@@ -11,6 +11,7 @@ import {
 } from "@/lib/validations/bookings"
 import { getAvailableSlots, calculateEndTime } from "@/lib/availability"
 import { sendBookingConfirmation, sendBookingCancellation, sendBookingRescheduled, sendBookingNotificationToAdmin } from "@/lib/email"
+import { scheduleRemindersForBooking, cancelRemindersForBooking } from "@/actions/reminders"
 import { requireAuth } from "@/lib/auth"
 import crypto from "crypto"
 import type { WorkingHours } from "@/lib/availability"
@@ -262,6 +263,11 @@ export async function createBooking(formData: FormData) {
 
     // 8. Revalidate admin bookings page
     revalidatePath("/admin/bookings")
+
+    // 9. Schedule appointment reminder (24 hours before) — fire-and-forget
+    scheduleRemindersForBooking(result.id, result.date, result.startTime).catch((err) => {
+      console.error("Failed to schedule reminder:", err)
+    })
 
     return {
       success: true,
@@ -544,6 +550,13 @@ export async function updateBookingStatus(formData: FormData) {
     where: { id: data.bookingId },
     data: { status: data.newStatus as any },
   })
+
+  // Cancel pending reminders when booking is cancelled or completed
+  if (data.newStatus === "CANCELLED" || data.newStatus === "COMPLETED") {
+    cancelRemindersForBooking(data.bookingId).catch((err) => {
+      console.error("Failed to cancel reminders:", err)
+    })
+  }
 
   revalidatePath("/admin/bookings")
   return { success: true }

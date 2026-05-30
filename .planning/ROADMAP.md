@@ -125,13 +125,11 @@ Plans:
 
 **Requirements:** CLNT-01, CLNT-02, CLNT-03, INV-02
 
-**Key Tasks:**
-- Build client profile list and detail views (admin)
-- Build client visit history view (admin)
-- Implement payment status tracking on bookings
-- Build payment recording UI (mark as paid, amount, method)
-- Add client search and filter
-- Link bookings to client profiles in dashboard
+**Plans:** 2/2 plans complete
+
+Plans:
+- [x] 05-01-PLAN.md — Client profile list + detail Sheet with visit history + edit form
+- [x] 05-02-PLAN.md — Payment recording UI (record payment action, form, wired into booking/client detail)
 
 ---
 

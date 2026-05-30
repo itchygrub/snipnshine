@@ -183,7 +183,7 @@ Plans:
 |---|-------|------|--------------|------------------|
 | 1 | Foundation & Admin Auth | 2/2 | Complete   | 2026-05-28 |
 | 2 | Services & Specialists | Manage and browse services/specialists | SERV-01–04, SPEC-01–04 | 6 |
-| 3 | Online Booking | 1/3 | In Progress|  |
+| 3 | Online Booking | 3/3 | Complete   | 2026-05-30 |
 | 4 | Admin Dashboard & Calendar | Command center for running the business | BOOK-03,07, CAL-01,03,04, DASH-01–03 | 6 |
 | 5 | Client Profiles & Payment | Manage client relationships and payments | CLNT-01–03, INV-02 | 4 |
 | 6 | Gallery & Reviews | Showcase work and collect feedback | GAL-01–03, REV-01–03 | 6 |

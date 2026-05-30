@@ -1,6 +1,7 @@
 # Phase 1: Foundation & Admin Auth - Research
 
 **Researched:** 2026-05-27
+**Updated:** 2026-05-30
 **Domain:** Next.js 15 App Router, Prisma ORM, Auth.js v5, shadcn/ui, Vercel/Neon deployment
 **Confidence:** HIGH
 
@@ -80,12 +81,12 @@ None — discussion stayed within phase scope
 
 | Library | Version | Purpose | When to Use |
 |---------|---------|---------|-------------|
-| zustand | 5.0.13 | Client-side state | UI state (sidebar toggle, form state); not for server state [VERIFIED: npm registry] |
+| zustand | 5.0.14 | Client-side state | UI state (sidebar toggle, form state); not for server state [VERIFIED: npm registry] |
 | @tanstack/react-query | 5.100.14 | Server state management | Data fetching + caching in client components; Phase 2+ [VERIFIED: npm registry] |
 | react-hook-form | 7.76.1 | Form handling | Login form, future booking forms [VERIFIED: npm registry] |
 | @hookform/resolvers | 5.4.0 | Zod resolver for RHF | Connects Zod schemas to React Hook Form [VERIFIED: npm registry] |
 | zod | 4.4.3 | Schema validation | Login validation, API validation, shared schemas [VERIFIED: npm registry] |
-| lucide-react | 1.16.0 | Icon library | Sidebar icons, UI icons throughout app [VERIFIED: npm registry] |
+| lucide-react | 1.17.0 | Icon library | Sidebar icons, UI icons throughout app [VERIFIED: npm registry] |
 | date-fns | 4.3.0 | Date manipulation | Calendar/scheduling; Phase 2+ [VERIFIED: npm registry] |
 | @neondatabase/serverless | latest | Neon serverless driver | WebSocket/HTTP connections for edge runtime; optional for Phase 1 [ASSUMED] |
 | dotenv | latest | Environment variable loading | Required by Prisma for reading .env files [ASSUMED] |
@@ -121,18 +122,22 @@ npx shadcn@latest add button input label card sheet avatar badge separator dropd
 npx prisma init
 ```
 
-**Version verification:**
+**Version verification (2026-05-30):**
 ```bash
-npm view next version              # 16.2.6 (use 15.x via create-next-app)
+npm view next version              # 16.2.6 (project uses ^15.5.18)
 npm view tailwindcss version       # 4.3.0
-npm view prisma version            # 7.8.0 (install @6 for v6)
-npm view @prisma/client version    # 7.8.0 (install @6 for v6)
-npm view next-auth dist-tags       # beta: 5.0.0-beta.31
+npm view prisma version            # 7.8.0 (project uses ^6.19.3)
+npm view @prisma/client version    # 7.8.0 (project uses ^6.19.3)
+npm view next-auth dist-tags       # beta: 5.0.0-beta.31 (project uses @beta)
 npm view bcryptjs version          # 3.0.3
 npm view @auth/prisma-adapter version  # 2.11.2
-npm view zustand version           # 5.0.13
+npm view zustand version           # 5.0.14 (project uses ^5.0.13)
 npm view zod version               # 4.4.3
+npm view lucide-react version      # 1.17.0 (project uses ^1.16.0)
+npm view date-fns version          # 4.4.0
 ```
+
+**Note:** Project locks to specific versions (e.g., `^6.19.3` for Prisma) rather than using latest. Research describes correct versions for this project's constraints.
 
 ## Package Legitimacy Audit
 
@@ -1204,23 +1209,23 @@ Source: UI-SPEC.md sidebar layout specification
 | Property | Value |
 |----------|-------|
 | Framework | Vitest (recommended for Next.js + Vercel) |
-| Config file | vitest.config.ts (to be created in Wave 0) |
+| Config file | `vitest.config.ts` ✓ |
 | Quick run command | `npx vitest run --reporter=verbose` |
 | Full suite command | `npx vitest run` |
 
 ### Phase Requirements → Test Map
 | Req ID | Behavior | Test Type | Automated Command | File Exists? |
 |--------|----------|-----------|-------------------|-------------|
-| DASH-03 | Admin can access all management sections from sidebar navigation | unit | `npx vitest run tests/components/sidebar-nav.test.tsx` | ❌ Wave 0 |
-| DASH-03 | Sidebar renders all nav items with correct links | unit | `npx vitest run tests/components/sidebar-nav.test.tsx` | ❌ Wave 0 |
-| DASH-03 | Sidebar highlights active route | unit | `npx vitest run tests/components/sidebar-nav.test.tsx` | ❌ Wave 0 |
-| CAL-02 | Business hours are stored and retrievable | unit | `npx vitest run tests/lib/business-hours.test.ts` | ❌ Wave 0 |
-| D-01 | Admin can log in with valid credentials | integration | `npx vitest run tests/auth/login.test.ts` | ❌ Wave 0 |
-| D-01 | Invalid credentials are rejected | integration | `npx vitest run tests/auth/login.test.ts` | ❌ Wave 0 |
-| D-03 | Session persists for 30 days | integration | `npx vitest run tests/auth/session.test.ts` | ❌ Wave 0 |
-| D-04 | Redirect to dashboard after login | integration | `npx vitest run tests/auth/login.test.ts` | ❌ Wave 0 |
-| D-08 | All core tables exist in Prisma schema | unit | `npx vitest run tests/schema.test.ts` | ❌ Wave 0 |
-| D-10 | Prisma singleton prevents multiple instances in dev | unit | `npx vitest run tests/lib/prisma.test.ts` | ❌ Wave 0 |
+| DASH-03 | Admin can access all management sections from sidebar navigation | unit | `npx vitest run tests/components/sidebar-nav.test.tsx` | ✅ stub (test.todo) |
+| DASH-03 | Sidebar renders all nav items with correct links | unit | `npx vitest run tests/components/sidebar-nav.test.tsx` | ✅ stub (test.todo) |
+| DASH-03 | Sidebar highlights active route | unit | `npx vitest run tests/components/sidebar-nav.test.tsx` | ✅ stub (test.todo) |
+| CAL-02 | Business hours are stored and retrievable | unit | `npx vitest run tests/lib/business-hours.test.ts` | ✅ stub (test.todo) |
+| D-01 | Admin can log in with valid credentials | integration | `npx vitest run tests/auth/login.test.ts` | ✅ stub (test.todo) |
+| D-01 | Invalid credentials are rejected | integration | `npx vitest run tests/auth/login.test.ts` | ✅ stub (test.todo) |
+| D-03 | Session persists for 30 days | integration | `npx vitest run tests/auth/session.test.ts` | ✅ stub (test.todo) |
+| D-04 | Redirect to dashboard after login | integration | `npx vitest run tests/auth/login.test.ts` | ✅ stub (test.todo) |
+| D-08 | All core tables exist in Prisma schema | unit | `npx vitest run tests/schema.test.ts` | ✅ stub (test.todo) |
+| D-10 | Prisma singleton prevents multiple instances in dev | unit | `npx vitest run tests/lib/prisma.test.ts` | ✅ stub (test.todo) |
 
 ### Sampling Rate
 - **Per task commit:** `npx vitest run --reporter=verbose`
@@ -1228,14 +1233,16 @@ Source: UI-SPEC.md sidebar layout specification
 - **Phase gate:** Full suite green before `/gsd-verify-work`
 
 ### Wave 0 Gaps
-- [ ] `vitest.config.ts` — test framework configuration
-- [ ] `tests/components/sidebar-nav.test.tsx` — covers DASH-03
-- [ ] `tests/lib/business-hours.test.ts` — covers CAL-02
-- [ ] `tests/auth/login.test.ts` — covers D-01, D-04
-- [ ] `tests/auth/session.test.ts` — covers D-03
-- [ ] `tests/schema.test.ts` — covers D-08
-- [ ] `tests/lib/prisma.test.ts` — covers D-10
-- [ ] Framework install: `npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/jest-dom`
+- [x] `vitest.config.ts` — test framework configuration ✓
+- [x] `tests/setup.ts` — test setup file ✓
+- [x] `tests/auth/login.test.ts` — stub created (test.todo) ✓
+- [x] `tests/auth/session.test.ts` — stub created (test.todo) ✓
+- [x] `tests/lib/prisma.test.ts` — stub created (test.todo) ✓
+- [x] `tests/lib/business-hours.test.ts` — stub created (test.todo) ✓
+- [x] `tests/schema.test.ts` — stub created (test.todo) ✓
+- [x] `tests/components/sidebar-nav.test.tsx` — stub created (test.todo) ✓
+
+**Note:** Test stubs exist but are not yet implemented (all tests use `test.todo`). Phase 1 implementation is complete; test implementation deferred to future work.
 
 ## Security Domain
 
@@ -1288,4 +1295,5 @@ Source: UI-SPEC.md sidebar layout specification
 - Pitfalls: HIGH — connection pool exhaustion and JWT strategy requirements confirmed by multiple authoritative sources
 
 **Research date:** 2026-05-27
-**Valid until:** 2026-06-27 (30 days — stable stack, low change velocity)
+**Last updated:** 2026-05-30 (package version verification)
+**Valid until:** 2026-06-27 (30 days from original — stable stack, low change velocity)

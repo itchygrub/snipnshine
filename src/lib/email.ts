@@ -1,6 +1,18 @@
 import { Resend } from "resend"
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Lazy initialization — only created when first email is sent, not at module load.
+// This prevents build failures when RESEND_API_KEY is absent during `next build`.
+let resendClient: Resend | null = null
+
+function getResendClient(): Resend {
+  if (!resendClient) {
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error("RESEND_API_KEY environment variable is not set")
+    }
+    resendClient = new Resend(process.env.RESEND_API_KEY)
+  }
+  return resendClient
+}
 
 // Booking data type for email templates
 export type BookingWithDetails = {
@@ -53,7 +65,7 @@ export async function sendBookingConfirmation(booking: BookingWithDetails): Prom
   const cancelUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=cancel`
   const rescheduleUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=reschedule`
 
-  await resend.emails.send({
+  await getResendClient().emails.send({
     from: process.env.EMAIL_FROM || "SnipNshine <noreply@snipnshine.hair>",
     to: [booking.client.email],
     subject: "Booking Confirmation - SnipNshine",
@@ -120,7 +132,7 @@ export async function sendBookingConfirmation(booking: BookingWithDetails): Prom
  * Send booking cancellation email
  */
 export async function sendBookingCancellation(booking: BookingWithDetails): Promise<void> {
-  await resend.emails.send({
+  await getResendClient().emails.send({
     from: process.env.EMAIL_FROM || "SnipNshine <noreply@snipnshine.hair>",
     to: [booking.client.email],
     subject: "Booking Cancelled - SnipNshine",
@@ -174,7 +186,7 @@ export async function sendBookingRescheduled(booking: BookingWithDetails): Promi
   const cancelUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=cancel`
   const rescheduleUrl = `${baseUrl}/booking/${booking.confirmationToken}?action=reschedule`
 
-  await resend.emails.send({
+  await getResendClient().emails.send({
     from: process.env.EMAIL_FROM || "SnipNshine <noreply@snipnshine.hair>",
     to: [booking.client.email],
     subject: "Booking Updated - SnipNshine",

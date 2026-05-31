@@ -388,3 +388,48 @@ export async function sendBookingRescheduled(booking: BookingWithDetails): Promi
     `,
   })
 }
+
+/**
+ * Send review request email after booking completion
+ * Fire-and-forget: errors are logged but don't block booking completion
+ */
+export async function sendReviewRequest(booking: BookingWithDetails): Promise<void> {
+  const baseUrl = getBaseUrl()
+  const reviewUrl = `${baseUrl}/review/${booking.confirmationToken}`
+
+  await getResendClient().emails.send({
+    from: process.env.EMAIL_FROM || "SnipNshine <noreply@snipnshine.hair>",
+    to: [booking.client.email],
+    subject: "How was your experience at snipNshine?",
+    html: `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        </head>
+        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <div style="background-color: #f9fafb; padding: 30px; border-radius: 8px;">
+            <h1 style="color: #7c3aed; margin-bottom: 20px;">We hope you enjoyed your visit! 🌟</h1>
+            <p>Hi ${booking.client.firstName},</p>
+            <p>Thank you for choosing SnipNshine! We hope you loved your ${booking.service.name} session with ${booking.specialist.name}.</p>
+
+            <div style="background-color: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #7c3aed;">
+              <h2 style="margin-top: 0; color: #7c3aed;">How was your experience?</h2>
+              <p>Your feedback helps us improve and lets other clients know about our services.</p>
+              <p style="margin-top: 15px;">Would you take a moment to leave a review?</p>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+              <a href="${reviewUrl}" style="display: inline-block; background-color: #7c3aed; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">Leave a Review</a>
+            </div>
+
+            <p style="color: #666; font-size: 14px; margin-top: 20px;">
+              If you have any questions or concerns, please reply to this email. We'd love to hear from you!
+            </p>
+          </div>
+        </body>
+      </html>
+    `,
+  })
+}

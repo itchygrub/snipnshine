@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": {
+      "/media/buf/Data11/snipNshine/.opencode/get-shit-done/*": "allow"
+    },
+    "external_directory": {
+      "/media/buf/Data11/snipNshine/.opencode/get-shit-done/*": "allow"
+    }
+  }
+}

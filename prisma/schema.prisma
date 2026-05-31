@@ -146,6 +146,7 @@ model Booking {
   service     Service    @relation(fields: [serviceId], references: [id])
   invoice     Invoice?
   reminders   Reminder[]
+  review      Review?
 }
 
 enum BookingStatus {
@@ -238,6 +239,7 @@ model Review {
 
   client     Client     @relation(fields: [clientId], references: [id])
   specialist Specialist? @relation(fields: [specialistId], references: [id])
+  booking    Booking?   @relation(fields: [bookingId], references: [id])
 }
 
 model Reminder {

@@ -19,6 +19,7 @@ interface ReviewFormProps {
 export function ReviewForm({ bookingToken, onSuccess }: ReviewFormProps) {
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false)
 
   const {
     control,
@@ -53,11 +54,24 @@ export function ReviewForm({ bookingToken, onSuccess }: ReviewFormProps) {
         return
       }
 
+      setShowSuccess(true)
       onSuccess()
     } catch (err) {
       setError("Something went wrong. Please try again.")
       setIsSubmitting(false)
     }
+  }
+
+  if (showSuccess) {
+    return (
+      <div className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md text-center">
+        <div className="text-4xl mb-4">Thank you!</div>
+        <h3 className="text-xl font-semibold mb-2">Review Submitted</h3>
+        <p className="text-muted-foreground">
+          Thank you for your feedback. Your review helps us improve our services.
+        </p>
+      </div>
+    )
   }
 
   return (

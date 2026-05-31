@@ -22,7 +22,7 @@ export function TopNav() {
             Services
           </Link>
           <Link
-            href="/#gallery"
+            href="/gallery"
             className="text-sm font-medium text-slate-700 hover:text-violet-600"
           >
             Gallery

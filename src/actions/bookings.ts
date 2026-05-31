@@ -10,7 +10,7 @@ import {
   isValidStatusTransition,
 } from "@/lib/validations/bookings"
 import { getAvailableSlots, calculateEndTime } from "@/lib/availability"
-import { sendBookingConfirmation, sendBookingCancellation, sendBookingRescheduled, sendBookingNotificationToAdmin } from "@/lib/email"
+import { sendBookingConfirmation, sendBookingCancellation, sendBookingRescheduled, sendBookingNotificationToAdmin, sendReviewRequest } from "@/lib/email"
 import { scheduleRemindersForBooking, cancelRemindersForBooking } from "@/actions/reminders"
 import { requireAuth } from "@/lib/auth"
 import crypto from "crypto"
@@ -529,9 +529,14 @@ export async function updateBookingStatus(formData: FormData) {
     return { error: "Invalid status change data." }
   }
 
-  // Fetch current booking
+  // Fetch current booking with relations for email
   const booking = await prisma.booking.findUnique({
     where: { id: data.bookingId },
+    include: {
+      service: true,
+      specialist: true,
+      client: true,
+    },
   })
 
   if (!booking) {
@@ -555,6 +560,32 @@ export async function updateBookingStatus(formData: FormData) {
   if (data.newStatus === "CANCELLED" || data.newStatus === "COMPLETED") {
     cancelRemindersForBooking(data.bookingId).catch((err) => {
       console.error("Failed to cancel reminders:", err)
+    })
+  }
+
+  // Send review request email when booking is completed
+  if (data.newStatus === "COMPLETED") {
+    sendReviewRequest({
+      id: booking.id,
+      confirmationToken: booking.confirmationToken!,
+      date: booking.date,
+      startTime: booking.startTime,
+      endTime: booking.endTime,
+      service: {
+        name: booking.service.name,
+        price: Number(booking.service.price),
+        durationMinutes: booking.service.durationMinutes,
+      },
+      specialist: {
+        name: booking.specialist.name,
+      },
+      client: {
+        firstName: booking.client.firstName,
+        lastName: booking.client.lastName,
+        email: booking.client.email,
+      },
+    }).catch((err) => {
+      console.error("Failed to send review request:", err)
     })
   }
 

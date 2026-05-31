@@ -146,6 +146,16 @@ Plans:
 
 **Requirements:** GAL-01, GAL-02, GAL-03, REV-01, REV-02, REV-03
 
+**Plans:** 4/6 plans complete
+
+Plans:
+- [x] 06-01-PLAN.md — Gallery admin: DataTable, image upload, category assignment, publish/reorder/delete
+- [x] 06-02-PLAN.md — Public gallery carousel: category tabs, before/after display, service/specialist linking
+- [x] 06-03-PLAN.md — Review submission: post-appointment review request, star rating + comment form, getPublishedReviews action
+- [x] 06-04-PLAN.md — Admin review moderation: DataTable columns, detail Sheet, approve/hide toggle, admin response form
+- [ ] 06-05-PLAN.md — Review display: public reviews on service/specialist pages, aggregate ratings
+- [ ] 06-06-PLAN.md — Vercel Blob integration: gallery image upload, optimization, CDN delivery
+
 **Key Tasks:**
 - Build gallery upload with image optimization (admin)
 - Build public gallery carousel with category filtering
